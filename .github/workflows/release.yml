@@ -1,0 +1,41 @@
+name: release
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag: { description: "Existing tag to build", required: true, type: string }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - id: tag
+        shell: bash
+        run: echo "name=${{ inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with: { ref: "${{ steps.tag.outputs.name }}" }
+      - uses: dtolnay/rust-toolchain@v1
+        with:
+          toolchain: stable
+          targets: wasm32-wasip1
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release --target wasm32-wasip1
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ steps.tag.outputs.name }}"
+          cp target/wasm32-wasip1/release/session-switch.wasm "session-switch-${tag}.wasm"
+          sha256sum "session-switch-${tag}.wasm" > "session-switch-${tag}.wasm.sha256"
+      - name: Attach to release
+        shell: bash
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set -euo pipefail
+          tag="${{ steps.tag.outputs.name }}"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "$tag" --generate-notes --repo "$GITHUB_REPOSITORY"
+          gh release upload "$tag" "session-switch-${tag}.wasm" "session-switch-${tag}.wasm.sha256" --clobber --repo "$GITHUB_REPOSITORY"
