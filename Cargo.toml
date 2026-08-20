@@ -1,0 +1,22 @@
+[package]
+name = "zellij-session-switch"
+version = "0.1.0"
+edition = "2021"
+description = "Zellij plugin: jump to a session by keybind — the Nth session in list order, or a fixed name (created if missing). For zellij 0.43.x, where no SwitchSession keybind action exists."
+license = "MIT"
+readme = "README.md"
+keywords = ["zellij", "plugin", "terminal", "multiplexer"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "session-switch"
+path = "src/main.rs"
+bench = false
+
+[dependencies]
+# developed and live-verified against zellij 0.43.1; other versions untested
+zellij-tile = "0.43.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
