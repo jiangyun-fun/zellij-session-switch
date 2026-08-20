@@ -5,6 +5,7 @@ edition = "2021"
 description = "Zellij plugin: jump to a session by keybind — the Nth session in list order, or a fixed name (created if missing). For zellij 0.43.x, where no SwitchSession keybind action exists."
 license = "MIT"
 readme = "README.md"
+repository = "https://github.com/jiangyun-fun/zellij-session-switch"
 keywords = ["zellij", "plugin", "terminal", "multiplexer"]
 categories = ["command-line-utilities"]
 
