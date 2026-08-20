@@ -18,7 +18,6 @@ jobs:
         with: { ref: "${{ steps.tag.outputs.name }}" }
       - uses: dtolnay/rust-toolchain@v1
         with:
-          toolchain: stable
           targets: wasm32-wasip1
       - uses: Swatinem/rust-cache@v2
       - name: Build
