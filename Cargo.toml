@@ -16,7 +16,7 @@ bench = false
 
 [dependencies]
 # developed and live-verified against zellij 0.43.1; other versions untested
-zellij-tile = "0.43.1"
+zellij-tile = "0.45.0"
 
 [profile.release]
 opt-level = "z"
